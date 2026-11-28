@@ -5,254 +5,285 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080c14">
-<title>IZI SHOP DZ | PS4 Jailbreak Hub V8.0</title>
+<title>IZI SHOP DZ | V8.1 SMART EXPLOIT MANAGER</title>
 
 <style>
-:root {
-  --bg:#080c14;
-  --panel:#111a29;
-  --gold:#e8b84d;
-  --blue:#43b9ff;
-  --text:#f4f6fa;
-  --muted:#9aa9bd;
+:root{
+--bg:#080c14;
+--panel:#111a29;
+--gold:#e8b84d;
+--blue:#43b9ff;
+--text:#f4f6fa;
+--muted:#9aa9bd;
 }
-* {box-sizing:border-box}
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  color:var(--text);
-  background:radial-gradient(circle at top,#172943,var(--bg) 65%);
-  min-height:100vh;
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+color:var(--text);
+background:radial-gradient(circle at top,#172943,var(--bg) 65%);
+min-height:100vh;
 }
-header {
-  text-align:center;
-  padding:30px 15px;
-  border-bottom:1px solid #26354b;
+header{
+text-align:center;
+padding:28px 15px;
+border-bottom:1px solid #26354b;
 }
-.logo {
-  width:75px;height:75px;
-  border-radius:50%;
-  margin:auto;
-  display:grid;
-  place-items:center;
-  border:2px solid var(--gold);
-  color:var(--gold);
-  font-weight:bold;
-  font-size:23px;
-  box-shadow:0 0 20px #e8b84d55;
+.logo{
+width:75px;height:75px;border-radius:50%;
+margin:auto;display:grid;place-items:center;
+border:2px solid var(--gold);
+color:var(--gold);font-size:23px;font-weight:bold;
+box-shadow:0 0 20px #e8b84d55;
 }
-h1 {color:var(--gold);font-size:25px}
-header p {color:var(--muted)}
-.container {
-  width:min(92%,520px);
-  margin:25px auto;
+h1{color:var(--gold);font-size:25px}
+header p,.small{color:var(--muted)}
+.container{width:min(92%,520px);margin:24px auto}
+.card{
+background:linear-gradient(145deg,#162337,#0d1522);
+border:1px solid #293b55;
+border-radius:16px;padding:20px;margin-bottom:18px;
+box-shadow:0 8px 25px #0005;
 }
-.card {
-  background:linear-gradient(145deg,#162337,#0d1522);
-  border:1px solid #293b55;
-  border-radius:16px;
-  padding:22px;
-  margin-bottom:18px;
-  box-shadow:0 8px 25px #0005;
+.card h2{color:var(--blue);font-size:18px;margin-top:0}
+.status{
+background:#080e18;border:1px solid #293b55;
+padding:14px;border-radius:10px;margin:12px 0;
+line-height:1.9;overflow-wrap:anywhere;
 }
-.card h2 {
-  color:var(--blue);
-  font-size:19px;
-  margin-top:0;
+.value{color:var(--gold);font-weight:bold}
+.good{color:#54df9a}
+.warning{color:#ffca67}
+button{
+width:100%;border:0;border-radius:10px;
+padding:15px;margin-top:11px;font-size:15px;
+font-weight:bold;cursor:pointer;
 }
-.status {
-  background:#080e18;
-  border:1px solid #293b55;
-  padding:15px;
-  border-radius:10px;
-  margin:12px 0;
-  line-height:1.8;
+.scan{background:var(--blue);color:#06111c}
+.hack{
+background:linear-gradient(90deg,#d69d32,#ffdc79);
+color:#171006;box-shadow:0 0 18px #e8b84d44;
 }
-.value {
-  color:var(--gold);
-  font-weight:bold;
+.secondary{background:#26364d;color:white}
+input{
+width:100%;padding:14px;background:#080e18;
+color:white;border:1px solid #40536c;
+border-radius:9px;font-size:16px;margin-top:10px;
+direction:ltr;text-align:center;
 }
-button {
-  width:100%;
-  border:0;
-  border-radius:10px;
-  padding:15px;
-  margin-top:12px;
-  font-size:16px;
-  font-weight:bold;
-  cursor:pointer;
+.small{font-size:13px;line-height:1.8}
+.log{
+max-height:150px;overflow:auto;
+font-size:13px;line-height:1.9;color:#b8c7d9;
 }
-.scan {
-  background:var(--blue);
-  color:#06111c;
-}
-.hack {
-  background:linear-gradient(90deg,#d69d32,#ffdc79);
-  color:#171006;
-  box-shadow:0 0 18px #e8b84d44;
-}
-input {
-  width:100%;
-  padding:14px;
-  background:#080e18;
-  color:white;
-  border:1px solid #40536c;
-  border-radius:9px;
-  font-size:16px;
-  margin-top:10px;
-  direction:ltr;
-  text-align:center;
-}
-.small {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.8;
-}
-footer {
-  text-align:center;
-  padding:25px;
-  color:var(--muted);
-  font-size:13px;
-}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">IZI</div>
-  <h1>IZI SHOP DZ</h1>
-  <p>PS4 JAILBREAK HUB V8.0</p>
+<div class="logo">IZI</div>
+<h1>IZI SHOP DZ</h1>
+<p>V8.1 | SMART EXPLOIT MANAGER</p>
 </header>
 
 <main class="container">
 
 <section class="card">
-  <h2>🎮 PS4 SYSTEM DETECTOR</h2>
+<h2>🎮 SMART SYSTEM SCANNER</h2>
 
-  <div class="status">
-    حالة الفحص:
-    <div class="value" id="scanStatus">لم يبدأ الفحص</div>
-    <br>
-    إصدار النظام:
-    <div class="value" id="firmware">غير معروف</div>
-    <br>
-    الجهاز:
-    <div class="value" id="device">لم يتم التعرف عليه</div>
-  </div>
+<div class="status">
+حالة الفحص:
+<div class="value" id="scanStatus">بانتظار الفحص</div>
+الجهاز:
+<div class="value" id="device">غير محدد</div>
+معلومات المتصفح:
+<div class="value" id="browserInfo">غير محددة</div>
+Firmware:
+<div class="value" id="firmware">غير معروف</div>
+</div>
 
-  <button class="scan" onclick="detectPS4()">
-    🔍 SCAN SYSTEM
-  </button>
-
-  <p class="small">
-    يحاول الفحص قراءة معلومات المتصفح. لا يمكن ضمان
-    استخراج إصدار Firmware الحقيقي من كل متصفحات PS4.
-  </p>
+<button class="scan" onclick="detectPS4()">
+🔍 SMART SCAN
+</button>
 </section>
 
 <section class="card">
-  <h2>⚙️ MANUAL FIRMWARE CHECK</h2>
-  <p class="small">إذا تعذر الكشف التلقائي، أدخل إصدار النظام يدوياً.</p>
+<h2>⚙️ FIRMWARE MANAGER</h2>
+<p class="small">أدخل إصدار النظام للتحقق من صحة الرقم وتسجيله.</p>
 
-  <input id="manualVersion"
-  type="text" placeholder="مثال: 9.00"
-  inputmode="decimal">
+<input id="manualVersion"
+type="text" placeholder="Example: 9.00"
+inputmode="decimal">
 
-  <button class="scan" onclick="checkManual()">
-    CHECK VERSION
-  </button>
+<button class="scan" onclick="checkManual()">
+CHECK FIRMWARE
+</button>
 
-  <div class="status" id="compatibility">
-    بانتظار التحقق
-  </div>
+<div class="status" id="compatibility">
+<span class="warning">بانتظار إدخال الإصدار</span>
+</div>
 </section>
 
 <section class="card">
-  <h2>🚀 EXPLOIT LAUNCHER</h2>
+<h2>🌐 WEBKITTY CONNECTION</h2>
 
-  <div class="status" id="hackStatus">
-    الحالة: جاهز للفتح
-  </div>
+<div class="status">
+المصدر:
+<div class="value">webkitty.arabpixel.net</div>
+الحالة:
+<div class="value" id="connectionStatus">لم يتم فتح المصدر بعد</div>
+</div>
 
-  <button class="hack" onclick="startHack()">
-    START HACKING
-  </button>
+<button class="secondary" onclick="openWebKitty()">
+OPEN WEBKITTY
+</button>
 
-  <p class="small">
-    سيتم فتح مصدر WebKitty في المتصفح.
-    تشغيل المصدر لا يضمن نجاح الاستغلال على كل إصدار.
-  </p>
+<p class="small">
+لا يمكن للصفحة تأكيد نجاح الاتصال أو الاستغلال
+قبل التحقق منه داخل المتصفح.
+</p>
+</section>
+
+<section class="card">
+<h2>🚀 SMART EXPLOIT LAUNCHER</h2>
+
+<div class="status" id="hackStatus">
+الحالة: جاهز للتشغيل
+</div>
+
+<button class="hack" onclick="startHack()">
+START HACKING
+</button>
+
+<p class="small">
+يفتح مصدر WebKitty مباشرة. نجاح الاستغلال يعتمد
+على توافق النظام والمصدر وظروف التشغيل.
+</p>
+</section>
+
+<section class="card">
+<h2>📋 ACTIVITY LOG</h2>
+<div class="status log" id="activityLog">
+تم تشغيل IZI SHOP DZ V8.1
+</div>
+<button class="secondary" onclick="clearLog()">
+CLEAR LOG
+</button>
 </section>
 
 </main>
 
 <footer>
-  IZI SHOP DZ © 2026
-  <br>
-  PS4 JAILBREAK HUB V8.0
+IZI SHOP DZ © 2026
+<br>
+V8.1 SMART EXPLOIT MANAGER
 </footer>
 
 <script>
+const WEBKITTY_URL =
+"https://webkitty.arabpixel.net/";
 
-function detectPS4() {
-  const ua = navigator.userAgent;
-
-  document.getElementById("scanStatus").textContent =
-    "جاري تحليل معلومات المتصفح...";
-
-  const isPS4 =
-    /PlayStation 4|PlayStation 4 Pro|PlayStation 4 Slim/i.test(ua);
-
-  document.getElementById("device").textContent =
-    isPS4 ? "PlayStation 4 detected" : "PS4 not confirmed";
-
-  // لا نعتبر رقم المتصفح إصدار Firmware إلا إذا
-  // ورد صراحةً في معلومات النظام.
-  const match = ua.match(
-    /(?:Firmware|System Software|PS4)[\s/:_-]*(\d+\.\d+(?:\.\d+)?)/i
-  );
-
-  if (match) {
-    document.getElementById("firmware").textContent = match[1];
-    document.getElementById("scanStatus").textContent =
-      "تم العثور على رقم إصدار محتمل";
-  } else {
-    document.getElementById("firmware").textContent =
-      "غير متاح تلقائياً";
-
-    document.getElementById("scanStatus").textContent =
-      "تعذر قراءة إصدار Firmware من المتصفح";
-  }
+function log(message){
+const box=document.getElementById("activityLog");
+const time=new Date().toLocaleTimeString();
+box.innerHTML=
+"<div>["+time+"] "+escapeHTML(message)+"</div>"
++box.innerHTML;
 }
 
-function checkManual() {
-  const version = document.getElementById("manualVersion")
-    .value.trim();
-
-  const output = document.getElementById("compatibility");
-
-  if (!/^\d{1,2}\.\d{1,2}(?:\.\d{1,2})?$/.test(version)) {
-    output.textContent = "يرجى إدخال إصدار صحيح، مثال 9.00";
-    return;
-  }
-
-  output.textContent =
-    "الإصدار المدخل: " + version +
-    " — يلزم التحقق من توافق مصدر الاستغلال معه.";
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,function(c){
+return {
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+}[c];
+});
 }
 
-function startHack() {
-  const status = document.getElementById("hackStatus");
+function detectPS4(){
+const ua=navigator.userAgent;
 
-  status.textContent = "Opening WebKitty...";
+const isPS4=/PlayStation 4|PlayStation 4 Pro|PlayStation 4 Slim/i.test(ua);
 
-  window.location.href =
-    "https://webkitty.arabpixel.net/";
+document.getElementById("scanStatus").textContent=
+"اكتمل تحليل معلومات المتصفح";
+
+document.getElementById("device").textContent=
+isPS4?"PlayStation 4 detected":"PS4 not confirmed";
+
+document.getElementById("browserInfo").textContent=
+navigator.appName+" | "+navigator.platform;
+
+const match=ua.match(
+/(?:Firmware|System Software|PS4)[\s/:_-]*(\d+\.\d+(?:\.\d+)?)/i
+);
+
+document.getElementById("firmware").textContent=
+match?match[1]:"غير متاح تلقائياً";
+
+log("تم تنفيذ فحص معلومات الجهاز والمتصفح");
 }
 
-window.addEventListener("DOMContentLoaded", detectPS4);
+function checkManual(){
+const input=document.getElementById("manualVersion");
+const output=document.getElementById("compatibility");
+const version=input.value.trim();
 
+if(!/^\d{1,2}\.\d{1,2}(?:\.\d{1,2})?$/.test(version)){
+output.innerHTML=
+'<span class="warning">إصدار غير صحيح. مثال: 9.00</span>';
+log("إدخال Firmware غير صالح");
+return;
+}
+
+output.innerHTML=
+'<span class="good">تم قبول صيغة الإصدار: '
++escapeHTML(version)+'</span><br>'+
+'التوافق مع الاستغلال: يحتاج إلى تحقق مستقل.';
+
+document.getElementById("firmware").textContent=version;
+
+try{
+localStorage.setItem("izi_firmware",version);
+}catch(e){}
+
+log("تم تسجيل الإصدار "+version);
+}
+
+function openWebKitty(){
+document.getElementById("connectionStatus").textContent=
+"جاري فتح WebKitty...";
+
+log("طلب فتح مصدر WebKitty");
+
+window.location.href=WEBKITTY_URL;
+}
+
+function startHack(){
+document.getElementById("hackStatus").textContent=
+"جاري الانتقال إلى WebKitty...";
+
+log("تم طلب تشغيل WebKitty");
+
+window.location.href=WEBKITTY_URL;
+}
+
+function clearLog(){
+document.getElementById("activityLog").innerHTML=
+"تم مسح السجل";
+}
+
+window.addEventListener("DOMContentLoaded",function(){
+try{
+const saved=localStorage.getItem("izi_firmware");
+if(saved){
+document.getElementById("manualVersion").value=saved;
+}
+}catch(e){}
+detectPS4();
+});
 </script>
 
 </body>
