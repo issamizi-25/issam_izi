@@ -4,114 +4,207 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IZI SHOP DZ V6.0</title>
+<title>IZI SHOP DZ V7.0</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:white;font-family:Arial;text-align:center}
-header{padding:25px;background:#171717;border-bottom:3px solid #e00024}
-.logo{font-size:32px;color:#ff1744;font-weight:bold}
+body{
+ margin:0;background:#090909;color:white;
+ font-family:Arial,sans-serif;text-align:center
+}
+header{
+ padding:28px 12px;background:#171717;
+ border-bottom:3px solid #e00024
+}
+.logo{font-size:34px;font-weight:bold;color:#ff1744}
 main{max-width:650px;margin:auto;padding:15px}
-.card{background:#191919;border:1px solid #444;border-radius:14px;padding:22px;margin:20px 0}
+.card{
+ background:#191919;border:1px solid #444;
+ border-radius:15px;padding:22px;margin:20px 0
+}
 h2{color:#ff2346}
-button,select{width:100%;padding:15px;margin-top:12px;border-radius:9px;font-size:17px}
-button{background:#e00024;color:white;border:0;font-weight:bold}
-select{background:#080808;color:white;border:1px solid #555}
-#result,#status{padding:15px;line-height:2}
-.bar{height:12px;background:#333;border-radius:10px;overflow:hidden;margin:15px 0}
-#progress{height:100%;width:0;background:#e00024;transition:width .4s}
+select,button{
+ width:100%;padding:16px;margin-top:13px;
+ border-radius:9px;font-size:17px
+}
+select{
+ background:#080808;color:white;border:1px solid #555
+}
+button{
+ background:#e00024;color:white;border:0;
+ font-weight:bold;cursor:pointer
+}
+.secondary{background:#333}
+#status,#detected{
+ padding:14px;line-height:2;margin-top:12px;
+ background:#090909;border-radius:9px
+}
 footer{padding:25px;color:#888}
+.small{font-size:13px;color:#aaa;line-height:1.8}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">IZI SHOP DZ</div>
-<h2>PS4 AUTO EXPLOIT HUB V6.0</h2>
-<p>SMART FIRMWARE & COMPATIBILITY CHECK</p>
+ <div class="logo">IZI SHOP DZ</div>
+ <h2>SMART EXPLOIT HUB V7.0</h2>
+ <p>PLAYSTATION 4 AUTO DETECTION</p>
 </header>
+
 <main>
+
 <section class="card">
-<h2>🎮 DEVICE DETECTION</h2>
-<div id="detection">فحص معلومات المتصفح...</div>
-<p>إذا لم يتم التعرف على الإصدار، اختره يدوياً:</p>
-<select id="firmware">
-<option value="">اختر إصدار PS4</option>
-<option>9.00</option>
-<option>9.03</option>
-<option>9.50</option>
-<option>10.00</option>
-<option>10.01</option>
-<option>10.50</option>
-<option>10.70</option>
-<option>11.00</option>
-<option>11.02</option>
-<option>11.50</option>
-<option>11.52</option>
-<option>12.00</option>
-<option>12.02</option>
-<option>12.50</option>
-<option>12.52</option>
-<option>13.00</option>
-<option>13.02</option>
-<option>أخرى</option>
-</select>
-<button onclick="detect()">CHECK FIRMWARE</button>
-<div id="result">بانتظار اختيار الإصدار</div>
+ <h2>🎮 FIRMWARE DETECTION</h2>
+ <div id="detected">جاري فحص معلومات الجهاز...</div>
+
+ <p>اختر إصدار جهازك إذا لم يتم التعرف عليه:</p>
+
+ <select id="firmware">
+  <option value="">SELECT FIRMWARE</option>
+  <option value="9.00">9.00</option>
+  <option value="13.02">13.02</option>
+  <option value="13.04">13.04</option>
+  <option value="13.50">13.50</option>
+  <option value="13.52">13.52</option>
+ </select>
+
+ <button class="secondary" onclick="checkFirmware()">
+ CHECK FIRMWARE
+ </button>
+
+ <div id="status">بانتظار فحص الجهاز</div>
 </section>
 
 <section class="card">
-<h2>🔥 AUTO EXPLOIT CONTROL</h2>
-<p>اختر الإصدار ثم ابدأ فحص التوافق.</p>
-<button onclick="start()">START HACKING</button>
-<div class="bar"><div id="progress"></div></div>
-<div id="status">جاهز للفحص</div>
+ <h2>🔥 EXPLOIT CONTROL</h2>
+ <p>اختر إصدار الجهاز ثم اضغط لبدء التشغيل.</p>
+
+ <button onclick="startExploit()">
+ START HACKING
+ </button>
+
+ <div id="launchStatus"></div>
 </section>
 
 <section class="card">
-<h2>⚙️ SYSTEM TOOLS</h2>
-<button onclick="location.reload()">REFRESH</button>
-<button onclick="about()">ABOUT IZI SHOP DZ</button>
-<div id="about"></div>
+ <h2>⚙️ SYSTEM INFORMATION</h2>
+ <button class="secondary" onclick="location.reload()">
+ REFRESH
+ </button>
+ <button class="secondary" onclick="about()">
+ ABOUT IZI SHOP DZ
+ </button>
+ <div id="about"></div>
 </section>
+
 </main>
-<footer>IZI SHOP DZ © 2026 - V6.0</footer>
+
+<footer>
+ IZI SHOP DZ © 2026
+ <p>SMART LAUNCHER V7.0</p>
+</footer>
 
 <script>
-function detect(){
-let v=document.getElementById("firmware").value;
-let r=document.getElementById("result");
-if(!v){
-r.innerText="يرجى اختيار إصدار النظام.";
-return;
+const supported = ["13.02","13.04","13.50","13.52"];
+
+const firmwareSelect =
+ document.getElementById("firmware");
+
+const statusBox =
+ document.getElementById("status");
+
+const launchBox =
+ document.getElementById("launchStatus");
+
+// محاولة قراءة إصدار PS4 من User-Agent
+function detectFirmware(){
+ const ua = navigator.userAgent;
+
+ const match = ua.match(
+  /PlayStation\s*4[\/ ](\d+\.\d+)/i
+ );
+
+ if(match){
+  const version = match[1];
+
+  firmwareSelect.value =
+   supported.includes(version) || version==="9.00"
+   ? version : "";
+
+  document.getElementById("detected").innerText =
+   "الإصدار المكتشف: "+version;
+
+  if(!firmwareSelect.value){
+   statusBox.innerText =
+    "الإصدار غير موجود في قائمة الإصدارات المعتمدة.";
+  }
+ }else{
+  document.getElementById("detected").innerText =
+   "لم يتم التعرف تلقائياً. اختر الإصدار يدوياً.";
+ }
 }
-r.innerHTML="الإصدار المحدد: <b>"+v+"</b><br>تم تسجيل الإصدار. يلزم التحقق من توافق أداة الاستغلال معه.";
+
+function checkFirmware(){
+ const version = firmwareSelect.value;
+
+ if(!version){
+  statusBox.innerText =
+   "الرجاء اختيار إصدار الجهاز.";
+  return;
+ }
+
+ if(supported.includes(version)){
+  statusBox.innerHTML =
+   "الإصدار: "+version+
+   "<br>متوافق مع مسار Raw13G المنشور.";
+ }else{
+  statusBox.innerHTML =
+   "الإصدار: "+version+
+   "<br>Raw13G لا يدعم هذا الإصدار.";
+ }
 }
-function start(){
-let v=document.getElementById("firmware").value;
-let s=document.getElementById("status");
-let p=document.getElementById("progress");
-if(!v){
-s.innerText="⚠️ اختر إصدار الجهاز أولاً.";
-return;
+
+function startExploit(){
+ const version = firmwareSelect.value;
+
+ if(!version){
+  launchBox.innerText =
+   "⚠️ اختر إصدار الجهاز أولاً.";
+  return;
+ }
+
+ if(!supported.includes(version)){
+  launchBox.innerHTML =
+   "⛔ إصدار "+version+
+   " غير مدعوم من Raw13G."+
+   "<br>لم يتم تشغيل أي استغلال.";
+  return;
+ }
+
+ const confirmLaunch = confirm(
+  "إصدار جهازك: "+version+
+  "\nسيتم فتح مضيف Raw13G الخارجي."+
+  "\nهل تريد المتابعة؟"
+ );
+
+ if(!confirmLaunch) return;
+
+ launchBox.innerText =
+  "جاري فتح مسار الاستغلال المتوافق...";
+
+ // الانتقال في نفس النافذة إلى المضيف الأصلي
+ window.location.href =
+  "https://raw13g.github.io/";
 }
-p.style.width="0";
-s.innerText="جاري فحص الإصدار "+v+"...";
-setTimeout(()=>{
-p.style.width="35%";
-s.innerText="المرحلة 1: تم تسجيل إصدار النظام.";
-},500);
-setTimeout(()=>{
-p.style.width="70%";
-s.innerText="المرحلة 2: يجب التحقق من ملفات الاستغلال ومصدرها.";
-},1200);
-setTimeout(()=>{
-p.style.width="100%";
-s.innerText="انتهى فحص الواجهة. لم يتم تنفيذ استغلال أو تعديل الجهاز.";
-},2000);
-}
+
 function about(){
-document.getElementById("about").innerText=
-"IZI SHOP DZ - PS4 HUB V6.0";
+ document.getElementById("about").innerHTML =
+  "<p>IZI SHOP DZ</p>"+
+  "<p>SMART EXPLOIT HUB V7.0</p>"+
+  "<p>Firmware Compatibility Launcher</p>";
 }
+
+detectFirmware();
 </script>
+
 </body>
 </html>
