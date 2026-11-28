@@ -134,11 +134,16 @@ function detectSystem(){
  document.getElementById('hackStatus').textContent=
  'اكتمل الفحص الأولي';
 }
-function startHack(){
- document.getElementById('hackStatus').textContent=
- 'يرجى مراجعة المصدر والتحقق من توافق جهازك أولاً';
- window.open('https://raw13g.github.io/','_blank','noopener');
+
+function startHack() {
+  const status = document.getElementById("hackStatus");
+
+  status.textContent = "Opening WebKitty...";
+
+  window.location.href =
+    "https://webkitty.arabpixel.net/";
 }
+
 function showInfo(){
  const box=document.getElementById('toolInfo');
  box.hidden=false;
