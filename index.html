@@ -135,14 +135,16 @@ function detectSystem(){
  'اكتمل الفحص الأولي';
 }
 
+
 function startHack() {
   const status = document.getElementById("hackStatus");
 
-  status.textContent = "Opening WebKitty...";
+  status.textContent =
+    "Connecting to RAW13G Exploit Host...";
 
-  window.location.href =
-    "https://webkitty.arabpixel.net/";
+  window.location.href = "https://raw13g.github.io/";
 }
+
 
 function showInfo(){
  const box=document.getElementById('toolInfo');
