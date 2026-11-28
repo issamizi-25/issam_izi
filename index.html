@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IZI SHOP DZ V5.0</title>
+<title>IZI SHOP DZ V6.0</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#090909;color:white;font-family:Arial;text-align:center}
@@ -13,25 +13,28 @@ header{padding:25px;background:#171717;border-bottom:3px solid #e00024}
 main{max-width:650px;margin:auto;padding:15px}
 .card{background:#191919;border:1px solid #444;border-radius:14px;padding:22px;margin:20px 0}
 h2{color:#ff2346}
-button,select{width:100%;padding:16px;margin-top:12px;border-radius:9px;font-size:17px}
+button,select{width:100%;padding:15px;margin-top:12px;border-radius:9px;font-size:17px}
 button{background:#e00024;color:white;border:0;font-weight:bold}
 select{background:#080808;color:white;border:1px solid #555}
-#result{padding:15px;line-height:2}
+#result,#status{padding:15px;line-height:2}
+.bar{height:12px;background:#333;border-radius:10px;overflow:hidden;margin:15px 0}
+#progress{height:100%;width:0;background:#e00024;transition:width .4s}
 footer{padding:25px;color:#888}
 </style>
 </head>
 <body>
 <header>
 <div class="logo">IZI SHOP DZ</div>
-<h2>PS4 EXPLOIT HUB V5.0</h2>
-<p>WELCOME TO MY PS4 HUB</p>
+<h2>PS4 AUTO EXPLOIT HUB V6.0</h2>
+<p>SMART FIRMWARE & COMPATIBILITY CHECK</p>
 </header>
 <main>
 <section class="card">
-<h2>🎮 PS4 FIRMWARE DETECTOR</h2>
-<p>اختر إصدار جهازك</p>
+<h2>🎮 DEVICE DETECTION</h2>
+<div id="detection">فحص معلومات المتصفح...</div>
+<p>إذا لم يتم التعرف على الإصدار، اختره يدوياً:</p>
 <select id="firmware">
-<option value="">اختر الإصدار</option>
+<option value="">اختر إصدار PS4</option>
 <option>9.00</option>
 <option>9.03</option>
 <option>9.50</option>
@@ -49,42 +52,65 @@ footer{padding:25px;color:#888}
 <option>12.52</option>
 <option>13.00</option>
 <option>13.02</option>
+<option>أخرى</option>
 </select>
-<button onclick="checkFirmware()">CHECK FIRMWARE</button>
+<button onclick="detect()">CHECK FIRMWARE</button>
 <div id="result">بانتظار اختيار الإصدار</div>
 </section>
 
 <section class="card">
-<h2>🔥 EXPLOIT CONTROL</h2>
-<p>ابدأ فحص توافق جهازك</p>
-<button onclick="startHack()">START HACKING</button>
-<div id="hackResult"></div>
+<h2>🔥 AUTO EXPLOIT CONTROL</h2>
+<p>اختر الإصدار ثم ابدأ فحص التوافق.</p>
+<button onclick="start()">START HACKING</button>
+<div class="bar"><div id="progress"></div></div>
+<div id="status">جاهز للفحص</div>
 </section>
 
 <section class="card">
 <h2>⚙️ SYSTEM TOOLS</h2>
-<button onclick="location.reload()">REFRESH PAGE</button>
+<button onclick="location.reload()">REFRESH</button>
 <button onclick="about()">ABOUT IZI SHOP DZ</button>
 <div id="about"></div>
 </section>
 </main>
-<footer>IZI SHOP DZ © 2026 - V5.0</footer>
+<footer>IZI SHOP DZ © 2026 - V6.0</footer>
 
 <script>
-function checkFirmware(){
+function detect(){
 let v=document.getElementById("firmware").value;
-if(!v){document.getElementById("result").innerText="اختر إصدار الجهاز أولاً";return;}
-document.getElementById("result").innerHTML=
-"الإصدار المختار: "+v+"<br>تم تسجيل الإصدار. يلزم التحقق من توافق طريقة الاستغلال معه.";
+let r=document.getElementById("result");
+if(!v){
+r.innerText="يرجى اختيار إصدار النظام.";
+return;
 }
-function startHack(){
+r.innerHTML="الإصدار المحدد: <b>"+v+"</b><br>تم تسجيل الإصدار. يلزم التحقق من توافق أداة الاستغلال معه.";
+}
+function start(){
 let v=document.getElementById("firmware").value;
-let r=document.getElementById("hackResult");
-if(!v){r.innerHTML="⚠️ اختر إصدار الجهاز أولاً";return;}
-r.innerHTML="<p style='color:#00d68f'>تم بدء فحص التوافق!</p><p>إصدار جهازك: "+v+"</p><p>هذه الواجهة لا تنفذ تهكيراً تلقائياً. تحقق من الطريقة المتوافقة ومصدرها قبل المتابعة.</p>";
+let s=document.getElementById("status");
+let p=document.getElementById("progress");
+if(!v){
+s.innerText="⚠️ اختر إصدار الجهاز أولاً.";
+return;
+}
+p.style.width="0";
+s.innerText="جاري فحص الإصدار "+v+"...";
+setTimeout(()=>{
+p.style.width="35%";
+s.innerText="المرحلة 1: تم تسجيل إصدار النظام.";
+},500);
+setTimeout(()=>{
+p.style.width="70%";
+s.innerText="المرحلة 2: يجب التحقق من ملفات الاستغلال ومصدرها.";
+},1200);
+setTimeout(()=>{
+p.style.width="100%";
+s.innerText="انتهى فحص الواجهة. لم يتم تنفيذ استغلال أو تعديل الجهاز.";
+},2000);
 }
 function about(){
-document.getElementById("about").innerHTML="<p>IZI SHOP DZ - PS4 HUB V5.0</p>";
+document.getElementById("about").innerText=
+"IZI SHOP DZ - PS4 HUB V6.0";
 }
 </script>
 </body>
