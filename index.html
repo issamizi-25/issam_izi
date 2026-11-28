@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080c14">
-<title>IZI SHOP DZ | PS4 Jailbreak Hub V4</title>
+<title>IZI SHOP DZ | PS4 Jailbreak Hub V5</title>
 <style>
 :root{--bg:#080c14;--panel:#111a29;--gold:#e8b84d;--blue:#43b8ff;--muted:#aab5c5;--line:#253449}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#152945,transparent 36%),var(--bg);color:#f4f7fb;font-family:Arial,Tahoma,sans-serif;line-height:1.7}
@@ -14,7 +14,7 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.25;margin:16px 0}.lead{color:var
 .card{background:linear-gradient(145deg,var(--panel),#0d1420);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0}
 h2{font-size:21px;color:var(--gold);margin:0 0 12px}label{display:block;font-weight:bold;margin:8px 0}
 select{width:100%;padding:14px;border-radius:12px;background:#080e18;color:#fff;border:1px solid #3b506b;font:inherit}
-.status{padding:14px;border-radius:13px;background:#0a1720;border:1px solid #28506a;margin-top:14px}
+.status{padding:14px;border-radius:13px;background:#0a1720;border:1px solid #28506a;margin-top:14px}.scan-status{padding:14px;border:1px solid #42617b;border-radius:13px;background:#0b1a28;margin:12px 0}.scan-status strong{color:var(--gold)}.scan-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.scan-actions button{border:1px solid #45617e;border-radius:10px;padding:10px 14px;background:#17263a;color:#fff;font:inherit;cursor:pointer}.scan-actions button:hover{border-color:var(--gold)}
 .badge{display:inline-block;border-radius:25px;padding:3px 10px;font-size:13px;border:1px solid #42617b;color:#b9e5ff;background:#10263a}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .tile{border:1px solid var(--line);background:#0b1421;border-radius:14px;padding:16px}
@@ -28,10 +28,11 @@ footer{text-align:center;color:var(--muted);padding:20px;border-top:1px solid va
 <body>
 <header><div class="wrap top"><div class="logo">IZI</div><div><div class="brand">IZI <span>SHOP DZ</span></div><div class="sub">PS4 Jailbreak Hub • واجهة عربية</div></div></div></header>
 <main class="wrap">
-<section class="hero"><span class="tag">V4.0 • Firmware 9.00 إلى 14.02</span><h1>مركز <em>IZI SHOP DZ</em> لأدوات PS4</h1><p class="lead">اختر إصدار النظام لمعرفة نطاق التوافق، وافتح الأدلة والمشاريع الأصلية. التهكير يختلف حسب الإصدار وطريقة الاستغلال.</p></section>
+<section class="hero"><span class="tag">V5.0 • AUTO FIRMWARE SCANNER</span><h1>مركز <em>IZI SHOP DZ</em> لأدوات PS4</h1><p class="lead">اختر إصدار النظام لمعرفة نطاق التوافق، وافتح الأدلة والمشاريع الأصلية. التهكير يختلف حسب الإصدار وطريقة الاستغلال.</p></section>
 <section class="card">
-<h2>🎮 فاحص إصدار النظام</h2><label for="fw">اختر إصدار Firmware</label>
+<h2>🎮 فاحص إصدار النظام التلقائي</h2><div class="scan-status" id="scanStatus" role="status" aria-live="polite"><strong>جارٍ فحص متصفح الجهاز…</strong><p class="small">يبدأ الفحص تلقائياً عند فتح الصفحة.</p></div><label for="fw">الإصدار المكتشف أو اختره يدوياً</label>
 <select id="fw">
+<option value="" selected disabled>اختر إصدار النظام</option>
 <optgroup label="9.xx"><option>9.00</option><option>9.03</option><option>9.04</option><option>9.50</option><option>9.51</option><option>9.60</option></optgroup>
 <optgroup label="10.xx"><option>10.00</option><option>10.01</option><option>10.50</option><option>10.70</option><option>10.71</option></optgroup>
 <optgroup label="11.xx"><option>11.00</option><option>11.02</option><option>11.50</option><option>11.52</option></optgroup>
@@ -39,7 +40,7 @@ footer{text-align:center;color:var(--muted);padding:20px;border-top:1px solid va
 <optgroup label="13.xx"><option>13.00</option><option>13.02</option><option>13.04</option><option>13.50</option><option>13.52</option></optgroup>
 <optgroup label="14.xx"><option>14.00</option><option>14.02</option></optgroup>
 </select>
-<div class="status" id="result" aria-live="polite"></div>
+<div class="status" id="result" aria-live="polite"></div><div class="scan-actions"><button type="button" id="rescan">إعادة الفحص</button><button type="button" id="manual">اختيار الإصدار يدوياً</button></div>
 <div class="actions"><a class="btn" href="https://consolemods.org/wiki/PS4:Exploit_Chart" target="_blank" rel="noopener">جدول Exploit حسب الإصدار</a><a class="btn alt" href="https://consolemods.org/wiki/Ps4_getting_started" target="_blank" rel="noopener">دليل البدء</a></div>
 <p class="small">تنبيه: قائمة الاختيار تعرض إصدارات شائعة من 9.00 إلى 14.02، وليست قائمة بكل أرقام الإصدارات الفرعية.</p>
 </section>
@@ -60,15 +61,48 @@ footer{text-align:center;color:var(--muted);padding:20px;border-top:1px solid va
 <script>
 const official=['9.00','9.60','10.00','10.01','10.50','10.70','10.71','11.00'];
 const fw=document.getElementById('fw'), result=document.getElementById('result');
+const scanStatus=document.getElementById('scanStatus');
+function detectFirmware(){
+  // بعض إصدارات متصفح PS4 تضع رقم النظام في User-Agent؛ هذا ليس فحصاً مضموناً.
+  const ua=navigator.userAgent||'';
+  const patterns=[/PlayStation\s*4\s*[\/;]?\s*(\d{1,2}\.\d{1,2})/i,/PS4[^0-9]{0,20}(\d{1,2}\.\d{1,2})/i];
+  for(const pattern of patterns){
+    const match=ua.match(pattern);
+    if(match && match[1]) return {version:match[1],source:'user-agent'};
+  }
+  return null;
+}
+function ensureOption(version){
+  let option=null;
+  for(let i=0;i<fw.options.length;i++){ if(fw.options[i].value===version){ option=fw.options[i]; break; } }
+  if(!option){ option=document.createElement('option'); option.value=version; option.textContent=version+' (مكتشف تلقائياً)'; fw.add(option); }
+  fw.value=version;
+}
 function show(){
  const v=fw.value;
+ if(!v){ result.textContent='لم يتم اختيار إصدار بعد. اختر Firmware يدوياً أو أعد الفحص على جهاز PS4.'; return; }
  let text='';
  if(official.includes(v)){
-  text='هذا الإصدار مدرج ضمن إصدارات GoldHEN الرسمية المدعومة في صفحة Releases. اختر البناء الذي يذكر إصدارك تحديداً، وتحقق من طريقة الاستغلال المطلوبة.';
+  text='هذا الإصدار مدرج ضمن إصدارات GoldHEN الرسمية المعروضة في قائمة المشروع. اختر البناء الذي يذكر إصدارك تحديداً وتحقق من طريقة الاستغلال المطلوبة.';
  }else{
-  text='لا يظهر هذا الإصدار ضمن قائمة التوافق الرسمية المختصرة لـ GoldHEN المعروضة هنا. قد توجد طريقة استغلال أو بناء مجتمعي متوافق؛ تحقق من Exploit Chart وملاحظات المشروع قبل تنزيل أي ملف.';
+  text='هذا الإصدار غير موجود ضمن قائمة GoldHEN الرسمية المختصرة في هذه الصفحة. لا يعني ذلك استحالة وجود طريقة أخرى؛ راجع جدول الثغرات وملاحظات المشروع قبل تنزيل أي ملف.';
  }
  result.innerHTML='<span class="badge">الإصدار المحدد: '+v+'</span><p>'+text+'</p>';
 }
-fw.addEventListener('change',show);show();
+function runScan(){
+ scanStatus.innerHTML='<strong>جارٍ فحص معلومات المتصفح…</strong><p class="small">لحظة من فضلك.</p>';
+ const found=detectFirmware();
+ if(found){
+  ensureOption(found.version); show();
+  scanStatus.innerHTML='<strong>تم العثور على رقم محتمل: '+found.version+'</strong><p class="small">المصدر: معلومات User-Agent للمتصفح. قد لا يطابق إصدار النظام الفعلي؛ أكّده من PS4 عبر الإعدادات ← النظام ← معلومات النظام.</p>';
+ }else{
+  scanStatus.innerHTML='<strong>تعذر الكشف التلقائي عن Firmware</strong><p class="small">متصفحك لا يرسل رقم النظام ضمن معلوماته. اختر الإصدار يدوياً، أو تحقق منه على PS4 من الإعدادات ← النظام ← معلومات النظام.</p>';
+  result.textContent='لم يتم اختيار إصدار تلقائياً. اختر Firmware يدوياً من القائمة بعد التحقق منه في إعدادات PS4.';
+ }
+}
+fw.addEventListener('change',()=>{show();scanStatus.innerHTML='<strong>تم اختيار الإصدار يدوياً</strong><p class="small">تأكد من مطابقته للإصدار الظاهر في إعدادات جهاز PS4.</p>';});
+document.getElementById('rescan').addEventListener('click',runScan);
+document.getElementById('manual').addEventListener('click',()=>{fw.focus();scanStatus.innerHTML='<strong>اختيار يدوي</strong><p class="small">اختر رقم Firmware المطابق لمعلومات النظام على جهازك.</p>';});
+// تشغيل الفحص تلقائياً عند تحميل الصفحة.
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',runScan,{once:true}); else runScan();
 </script></body></html>
