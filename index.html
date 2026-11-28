@@ -1,108 +1,91 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080c14">
-<title>IZI SHOP DZ | PS4 Jailbreak Hub V5</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IZI SHOP DZ V5.0</title>
 <style>
-:root{--bg:#080c14;--panel:#111a29;--gold:#e8b84d;--blue:#43b8ff;--muted:#aab5c5;--line:#253449}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#152945,transparent 36%),var(--bg);color:#f4f7fb;font-family:Arial,Tahoma,sans-serif;line-height:1.7}
-.wrap{width:min(1000px,92%);margin:auto}header{padding:20px 0;border-bottom:1px solid var(--line)}.top{display:flex;align-items:center;gap:14px}
-.logo{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#111;background:linear-gradient(135deg,var(--gold),#fff0b8);border:3px solid #fff4d1}
-.brand{font-size:22px;font-weight:900}.brand span,h1 em{color:var(--gold);font-style:normal}.sub{color:var(--muted);font-size:14px}
-.hero{text-align:center;padding:36px 0 22px}.tag{display:inline-block;border:1px solid #80652e;color:var(--gold);border-radius:30px;padding:5px 14px;font-size:13px}
-h1{font-size:clamp(28px,5vw,44px);line-height:1.25;margin:16px 0}.lead{color:var(--muted);max-width:720px;margin:auto}
-.card{background:linear-gradient(145deg,var(--panel),#0d1420);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0}
-h2{font-size:21px;color:var(--gold);margin:0 0 12px}label{display:block;font-weight:bold;margin:8px 0}
-select{width:100%;padding:14px;border-radius:12px;background:#080e18;color:#fff;border:1px solid #3b506b;font:inherit}
-.status{padding:14px;border-radius:13px;background:#0a1720;border:1px solid #28506a;margin-top:14px}.scan-status{padding:14px;border:1px solid #42617b;border-radius:13px;background:#0b1a28;margin:12px 0}.scan-status strong{color:var(--gold)}.scan-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.scan-actions button{border:1px solid #45617e;border-radius:10px;padding:10px 14px;background:#17263a;color:#fff;font:inherit;cursor:pointer}.scan-actions button:hover{border-color:var(--gold)}
-.badge{display:inline-block;border-radius:25px;padding:3px 10px;font-size:13px;border:1px solid #42617b;color:#b9e5ff;background:#10263a}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.tile{border:1px solid var(--line);background:#0b1421;border-radius:14px;padding:16px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}a.btn{display:inline-block;text-decoration:none;padding:11px 16px;border-radius:12px;font-weight:bold;background:linear-gradient(135deg,var(--gold),#ffe39b);color:#17130a}
-a.btn.alt{background:#17263a;color:#eaf5ff;border:1px solid #34506e}
-.note{border-right:4px solid var(--gold);background:#e8b84d10;padding:12px 15px;border-radius:10px;color:#e8dfc9}
-ul{padding-right:22px}li{margin:6px 0}.small{font-size:13px;color:var(--muted)}
-footer{text-align:center;color:var(--muted);padding:20px;border-top:1px solid var(--line);margin-top:28px}
-@media(max-width:650px){.card{padding:17px}.grid{grid-template-columns:1fr}}
-</style></head>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial;text-align:center}
+header{padding:25px;background:#171717;border-bottom:3px solid #e00024}
+.logo{font-size:32px;color:#ff1744;font-weight:bold}
+main{max-width:650px;margin:auto;padding:15px}
+.card{background:#191919;border:1px solid #444;border-radius:14px;padding:22px;margin:20px 0}
+h2{color:#ff2346}
+button,select{width:100%;padding:16px;margin-top:12px;border-radius:9px;font-size:17px}
+button{background:#e00024;color:white;border:0;font-weight:bold}
+select{background:#080808;color:white;border:1px solid #555}
+#result{padding:15px;line-height:2}
+footer{padding:25px;color:#888}
+</style>
+</head>
 <body>
-<header><div class="wrap top"><div class="logo">IZI</div><div><div class="brand">IZI <span>SHOP DZ</span></div><div class="sub">PS4 Jailbreak Hub • واجهة عربية</div></div></div></header>
-<main class="wrap">
-<section class="hero"><span class="tag">V5.0 • AUTO FIRMWARE SCANNER</span><h1>مركز <em>IZI SHOP DZ</em> لأدوات PS4</h1><p class="lead">اختر إصدار النظام لمعرفة نطاق التوافق، وافتح الأدلة والمشاريع الأصلية. التهكير يختلف حسب الإصدار وطريقة الاستغلال.</p></section>
+<header>
+<div class="logo">IZI SHOP DZ</div>
+<h2>PS4 EXPLOIT HUB V5.0</h2>
+<p>WELCOME TO MY PS4 HUB</p>
+</header>
+<main>
 <section class="card">
-<h2>🎮 فاحص إصدار النظام التلقائي</h2><div class="scan-status" id="scanStatus" role="status" aria-live="polite"><strong>جارٍ فحص متصفح الجهاز…</strong><p class="small">يبدأ الفحص تلقائياً عند فتح الصفحة.</p></div><label for="fw">الإصدار المكتشف أو اختره يدوياً</label>
-<select id="fw">
-<option value="" selected disabled>اختر إصدار النظام</option>
-<optgroup label="9.xx"><option>9.00</option><option>9.03</option><option>9.04</option><option>9.50</option><option>9.51</option><option>9.60</option></optgroup>
-<optgroup label="10.xx"><option>10.00</option><option>10.01</option><option>10.50</option><option>10.70</option><option>10.71</option></optgroup>
-<optgroup label="11.xx"><option>11.00</option><option>11.02</option><option>11.50</option><option>11.52</option></optgroup>
-<optgroup label="12.xx"><option>12.00</option><option>12.02</option><option>12.50</option><option>12.52</option></optgroup>
-<optgroup label="13.xx"><option>13.00</option><option>13.02</option><option>13.04</option><option>13.50</option><option>13.52</option></optgroup>
-<optgroup label="14.xx"><option>14.00</option><option>14.02</option></optgroup>
+<h2>🎮 PS4 FIRMWARE DETECTOR</h2>
+<p>اختر إصدار جهازك</p>
+<select id="firmware">
+<option value="">اختر الإصدار</option>
+<option>9.00</option>
+<option>9.03</option>
+<option>9.50</option>
+<option>10.00</option>
+<option>10.01</option>
+<option>10.50</option>
+<option>10.70</option>
+<option>11.00</option>
+<option>11.02</option>
+<option>11.50</option>
+<option>11.52</option>
+<option>12.00</option>
+<option>12.02</option>
+<option>12.50</option>
+<option>12.52</option>
+<option>13.00</option>
+<option>13.02</option>
 </select>
-<div class="status" id="result" aria-live="polite"></div><div class="scan-actions"><button type="button" id="rescan">إعادة الفحص</button><button type="button" id="manual">اختيار الإصدار يدوياً</button></div>
-<div class="actions"><a class="btn" href="https://consolemods.org/wiki/PS4:Exploit_Chart" target="_blank" rel="noopener">جدول Exploit حسب الإصدار</a><a class="btn alt" href="https://consolemods.org/wiki/Ps4_getting_started" target="_blank" rel="noopener">دليل البدء</a></div>
-<p class="small">تنبيه: قائمة الاختيار تعرض إصدارات شائعة من 9.00 إلى 14.02، وليست قائمة بكل أرقام الإصدارات الفرعية.</p>
+<button onclick="checkFirmware()">CHECK FIRMWARE</button>
+<div id="result">بانتظار اختيار الإصدار</div>
 </section>
-<section class="card"><h2>🧰 أقسام الأدوات</h2><div class="grid">
-<div class="tile"><b>GoldHEN الرسمي</b><p class="small">قائمة الإصدارات المدعومة رسمياً في صفحة GoldHEN. لا تفترض أن كل Firmware أحدث مدعوم في كل بناء.</p><a class="btn alt" href="https://github.com/GoldHEN/GoldHEN/releases" target="_blank" rel="noopener">فتح Releases</a></div>
-<div class="tile"><b>Exploit Host & Methods</b><p class="small">راجع جدول الثغرات لمعرفة طريقة WebKit أو PPPwn أو BD-JB أو غيرها حسب النظام.</p><a class="btn alt" href="https://consolemods.org/wiki/PS4:Exploit_Chart" target="_blank" rel="noopener">فتح جدول الثغرات</a></div>
-<div class="tile"><b>Payloads & Homebrew</b><p class="small">استخدم ملفات payload المنشورة من المطورين الموثوقين فقط، وتأكد من توافقها مع GoldHEN والنظام.</p><a class="btn alt" href="https://github.com/GoldHEN" target="_blank" rel="noopener">مشاريع GoldHEN</a></div>
-<div class="tile"><b>USB & إرشادات</b><p class="small">بعض طرق الاستغلال تتطلب وسيط USB أو تجهيزاً خاصاً؛ اتبع تعليمات الطريقة المحددة بدقة.</p><a class="btn alt" href="https://consolemods.org/wiki/PS4:FAQ" target="_blank" rel="noopener">الأسئلة الشائعة</a></div>
-</div></section>
-<section class="card"><h2>🛡️ تنبيهات مهمة</h2><ul>
-<li>مصادر المجتمع الحالية تصف 14.02 بأنه أحدث Firmware قابل للتهكير في وقت إعداد هذه النسخة؛ لا يعني ذلك أن كل طريقة أو بناء GoldHEN يعمل على كل إصدار.</li>
-<li>GoldHEN الرسمي يسرد دعماً محدداً لإصدارات منها 9.00 و9.60 و10.00/10.01 و10.50 و10.70/10.71 و11.00؛ الإصدارات الأعلى قد تعتمد على مشروع/بناء مختلف.</li>
-<li>لا تحدّث جهازك 9.00 لمجرد تجربة إصدار أحدث؛ البقاء على إصدار منخفض غالباً أفضل من التحديث دون حاجة.</li>
-<li>التهكير ليس دائماً دائماً؛ قد يلزم إعادة تشغيل الاستغلال بعد إطفاء الجهاز بالكامل.</li>
-<li>تجنب المواقع التي تعد بتهكير دائم أو Downgrade سهل أو تهكير أونلاين مضمون.</li>
-</ul><div class="note">هذه الصفحة دليل وروابط فقط. لا تشغّل Exploit تلقائياً ولا تثبّت Payload على جهازك.</div></section>
-</main><footer>© 2026 IZI SHOP DZ — مشروع مستقل غير تابع لشركة Sony.</footer>
+
+<section class="card">
+<h2>🔥 EXPLOIT CONTROL</h2>
+<p>ابدأ فحص توافق جهازك</p>
+<button onclick="startHack()">START HACKING</button>
+<div id="hackResult"></div>
+</section>
+
+<section class="card">
+<h2>⚙️ SYSTEM TOOLS</h2>
+<button onclick="location.reload()">REFRESH PAGE</button>
+<button onclick="about()">ABOUT IZI SHOP DZ</button>
+<div id="about"></div>
+</section>
+</main>
+<footer>IZI SHOP DZ © 2026 - V5.0</footer>
+
 <script>
-const official=['9.00','9.60','10.00','10.01','10.50','10.70','10.71','11.00'];
-const fw=document.getElementById('fw'), result=document.getElementById('result');
-const scanStatus=document.getElementById('scanStatus');
-function detectFirmware(){
-  // بعض إصدارات متصفح PS4 تضع رقم النظام في User-Agent؛ هذا ليس فحصاً مضموناً.
-  const ua=navigator.userAgent||'';
-  const patterns=[/PlayStation\s*4\s*[\/;]?\s*(\d{1,2}\.\d{1,2})/i,/PS4[^0-9]{0,20}(\d{1,2}\.\d{1,2})/i];
-  for(const pattern of patterns){
-    const match=ua.match(pattern);
-    if(match && match[1]) return {version:match[1],source:'user-agent'};
-  }
-  return null;
+function checkFirmware(){
+let v=document.getElementById("firmware").value;
+if(!v){document.getElementById("result").innerText="اختر إصدار الجهاز أولاً";return;}
+document.getElementById("result").innerHTML=
+"الإصدار المختار: "+v+"<br>تم تسجيل الإصدار. يلزم التحقق من توافق طريقة الاستغلال معه.";
 }
-function ensureOption(version){
-  let option=null;
-  for(let i=0;i<fw.options.length;i++){ if(fw.options[i].value===version){ option=fw.options[i]; break; } }
-  if(!option){ option=document.createElement('option'); option.value=version; option.textContent=version+' (مكتشف تلقائياً)'; fw.add(option); }
-  fw.value=version;
+function startHack(){
+let v=document.getElementById("firmware").value;
+let r=document.getElementById("hackResult");
+if(!v){r.innerHTML="⚠️ اختر إصدار الجهاز أولاً";return;}
+r.innerHTML="<p style='color:#00d68f'>تم بدء فحص التوافق!</p><p>إصدار جهازك: "+v+"</p><p>هذه الواجهة لا تنفذ تهكيراً تلقائياً. تحقق من الطريقة المتوافقة ومصدرها قبل المتابعة.</p>";
 }
-function show(){
- const v=fw.value;
- if(!v){ result.textContent='لم يتم اختيار إصدار بعد. اختر Firmware يدوياً أو أعد الفحص على جهاز PS4.'; return; }
- let text='';
- if(official.includes(v)){
-  text='هذا الإصدار مدرج ضمن إصدارات GoldHEN الرسمية المعروضة في قائمة المشروع. اختر البناء الذي يذكر إصدارك تحديداً وتحقق من طريقة الاستغلال المطلوبة.';
- }else{
-  text='هذا الإصدار غير موجود ضمن قائمة GoldHEN الرسمية المختصرة في هذه الصفحة. لا يعني ذلك استحالة وجود طريقة أخرى؛ راجع جدول الثغرات وملاحظات المشروع قبل تنزيل أي ملف.';
- }
- result.innerHTML='<span class="badge">الإصدار المحدد: '+v+'</span><p>'+text+'</p>';
+function about(){
+document.getElementById("about").innerHTML="<p>IZI SHOP DZ - PS4 HUB V5.0</p>";
 }
-function runScan(){
- scanStatus.innerHTML='<strong>جارٍ فحص معلومات المتصفح…</strong><p class="small">لحظة من فضلك.</p>';
- const found=detectFirmware();
- if(found){
-  ensureOption(found.version); show();
-  scanStatus.innerHTML='<strong>تم العثور على رقم محتمل: '+found.version+'</strong><p class="small">المصدر: معلومات User-Agent للمتصفح. قد لا يطابق إصدار النظام الفعلي؛ أكّده من PS4 عبر الإعدادات ← النظام ← معلومات النظام.</p>';
- }else{
-  scanStatus.innerHTML='<strong>تعذر الكشف التلقائي عن Firmware</strong><p class="small">متصفحك لا يرسل رقم النظام ضمن معلوماته. اختر الإصدار يدوياً، أو تحقق منه على PS4 من الإعدادات ← النظام ← معلومات النظام.</p>';
-  result.textContent='لم يتم اختيار إصدار تلقائياً. اختر Firmware يدوياً من القائمة بعد التحقق منه في إعدادات PS4.';
- }
-}
-fw.addEventListener('change',()=>{show();scanStatus.innerHTML='<strong>تم اختيار الإصدار يدوياً</strong><p class="small">تأكد من مطابقته للإصدار الظاهر في إعدادات جهاز PS4.</p>';});
-document.getElementById('rescan').addEventListener('click',runScan);
-document.getElementById('manual').addEventListener('click',()=>{fw.focus();scanStatus.innerHTML='<strong>اختيار يدوي</strong><p class="small">اختر رقم Firmware المطابق لمعلومات النظام على جهازك.</p>';});
-// تشغيل الفحص تلقائياً عند تحميل الصفحة.
-if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',runScan,{once:true}); else runScan();
-</script></body></html>
+</script>
+</body>
+</html>
